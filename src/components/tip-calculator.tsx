@@ -218,7 +218,7 @@ export default function TipCalculator() {
   }, []);
 
   return (
-    <Card className="w-full">
+    <Card className="w-full border-border bg-card/50">
       <CardHeader>
         <CardTitle>Calculate Your Tip</CardTitle>
         <CardDescription>
@@ -296,17 +296,17 @@ export default function TipCalculator() {
                <AccordionItem value="currency-conversion">
                 <AccordionTrigger className="text-sm font-semibold text-primary hover:no-underline">
                   <div className="flex items-center gap-2">
-                    <Landmark className="h-4 w-4 text-accent" />
+                    <Landmark className="h-4 w-4" />
                     <span>Convert Currency</span>
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pt-4 space-y-4">
-                  <div className="flex items-end gap-4">
+                  <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
                     <FormField
                       control={form.control}
                       name="currency"
                       render={({ field }) => (
-                        <FormItem className="flex-1">
+                        <FormItem>
                           <FormLabel>From</FormLabel>
                           <Combobox
                             options={currencyOptions}
@@ -324,7 +324,7 @@ export default function TipCalculator() {
                       control={form.control}
                       name="targetCurrency"
                       render={({ field }) => (
-                        <FormItem className="flex-1">
+                        <FormItem>
                           <FormLabel>To</FormLabel>
                           <Combobox
                             options={currencyOptions}
@@ -347,7 +347,7 @@ export default function TipCalculator() {
               <AccordionItem value="ai-suggestion">
                 <AccordionTrigger className="text-sm font-semibold text-primary hover:no-underline">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="h-4 w-4 text-accent" />
+                    <Sparkles className="h-4 w-4" />
                     <span>Get an AI Tip Suggestion</span>
                   </div>
                 </AccordionTrigger>
