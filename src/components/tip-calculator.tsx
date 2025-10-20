@@ -196,7 +196,7 @@ export default function TipCalculator() {
   const formatCurrency = (value: number) => {
     return new Intl.NumberFormat("en-US", {
       style: "currency",
-      currency: currency,
+      currency: currency.toUpperCase(),
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     }).format(value);
@@ -301,7 +301,7 @@ export default function TipCalculator() {
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pt-4 space-y-4">
-                  <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+                  <div className="flex flex-col gap-4">
                     <FormField
                       control={form.control}
                       name="currency"
@@ -319,7 +319,7 @@ export default function TipCalculator() {
                         </FormItem>
                       )}
                     />
-                    <div className="flex items-center h-full pt-6">
+                    <div className="flex justify-center">
                       <Repeat className="h-5 w-5 text-muted-foreground" />
                     </div>
                     <FormField
