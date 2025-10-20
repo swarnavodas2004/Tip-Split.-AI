@@ -35,13 +35,8 @@ import { getAISuggestion, getCurrencyConversion } from "@/lib/actions";
 import { useToast } from "@/hooks/use-toast";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Separator } from "./ui/separator";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Combobox } from "./ui/combobox";
+import { currencies } from "@/lib/currencies";
 
 const formSchema = z.object({
   billAmount: z.string().refine((val) => !isNaN(parseFloat(val)) && parseFloat(val) > 0, {
@@ -61,7 +56,6 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 const tipPresets = [15, 18, 20, 25];
-const currencies = ["USD", "EUR", "GBP", "JPY", "CAD", "AUD", "INR"];
 
 const currencySymbols: { [key: string]: React.ReactNode } = {
   USD: <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />,
@@ -87,8 +81,8 @@ export default function TipCalculator() {
       numberOfPeople: "1",
       tipPercentage: "18",
       serviceQuality: "",
-      currency: "USD",
-      targetCurrency: "EUR",
+      currency: "usd",
+      targetCurrency: "eur",
     },
   });
 
@@ -187,7 +181,7 @@ export default function TipCalculator() {
         form.setValue("currency", targetCurrency);
         toast({
           title: "Currency Converted!",
-          description: `${amount} ${currency} is now ${result.convertedAmount.toFixed(2)} ${targetCurrency}.`,
+          description: `${amount} ${currency.toUpperCase()} is now ${result.convertedAmount.toFixed(2)} ${targetCurrency.toUpperCase()}.`,
         });
       } catch (error) {
         toast({
@@ -203,16 +197,25 @@ export default function TipCalculator() {
     return new Intl.NumberFormat("en-US", {
       style: "currency",
       currency: currency,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
     }).format(value);
   }
 
   const CurrencyIcon = () => {
-    const icon = currencySymbols[currency];
+    const icon = currencySymbols[currency.toUpperCase()];
     if(typeof icon === 'string') {
       return <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">{icon}</span>
     }
     return icon || <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />;
   }
+  
+  const currencyOptions = useMemo(() => {
+    return Object.entries(currencies).map(([code, name]) => ({
+      value: code.toLowerCase(),
+      label: `${code} - ${name}`,
+    }));
+  }, []);
 
   return (
     <Card className="w-full">
@@ -231,7 +234,7 @@ export default function TipCalculator() {
                 name="billAmount"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Bill Amount ({currency})</FormLabel>
+                    <FormLabel>Bill Amount ({currency.toUpperCase()})</FormLabel>
                     <div className="relative">
                       <CurrencyIcon />
                       <FormControl>
@@ -305,16 +308,14 @@ export default function TipCalculator() {
                       render={({ field }) => (
                         <FormItem className="flex-1">
                           <FormLabel>From</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger>
-                                <SelectValue placeholder="Select currency" />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              {currencies.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
-                            </SelectContent>
-                          </Select>
+                          <Combobox
+                            options={currencyOptions}
+                            value={field.value}
+                            onChange={field.onChange}
+                            placeholder="Select currency"
+                            searchPlaceholder="Search currency..."
+                            emptyText="No currency found."
+                          />
                         </FormItem>
                       )}
                     />
@@ -325,16 +326,14 @@ export default function TipCalculator() {
                       render={({ field }) => (
                         <FormItem className="flex-1">
                           <FormLabel>To</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger>
-                                <SelectValue placeholder="Select currency" />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              {currencies.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
-                            </SelectContent>
-                          </Select>
+                          <Combobox
+                            options={currencyOptions}
+                            value={field.value}
+                            onChange={field.onChange}
+                            placeholder="Select currency"
+                            searchPlaceholder="Search currency..."
+                            emptyText="No currency found."
+                           />
                         </FormItem>
                       )}
                     />
