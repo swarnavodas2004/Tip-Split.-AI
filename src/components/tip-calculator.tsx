@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 import React, { useMemo, useState, useTransition } from "react";
-import { DollarSign, Users, Percent, Sparkles, Loader2 } from "lucide-react";
+import { DollarSign, Users, Percent, Sparkles, Loader2, Landmark, Repeat } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -31,10 +31,17 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Textarea } from "@/components/ui/textarea";
-import { getAISuggestion } from "@/lib/actions";
+import { getAISuggestion, getCurrencyConversion } from "@/lib/actions";
 import { useToast } from "@/hooks/use-toast";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Separator } from "./ui/separator";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const formSchema = z.object({
   billAmount: z.string().refine((val) => !isNaN(parseFloat(val)) && parseFloat(val) > 0, {
@@ -47,14 +54,29 @@ const formSchema = z.object({
     message: "Enter a valid percentage.",
   }),
   serviceQuality: z.string().optional(),
+  currency: z.string(),
+  targetCurrency: z.string(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
 
 const tipPresets = [15, 18, 20, 25];
+const currencies = ["USD", "EUR", "GBP", "JPY", "CAD", "AUD", "INR"];
+
+const currencySymbols: { [key: string]: React.ReactNode } = {
+  USD: <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />,
+  EUR: "€",
+  GBP: "£",
+  JPY: "¥",
+  CAD: <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />,
+  AUD: <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />,
+  INR: "₹",
+};
+
 
 export default function TipCalculator() {
   const [isPending, startTransition] = useTransition();
+  const [isConverting, startConversionTransition] = useTransition();
   const [aiSuggestion, setAiSuggestion] = useState<{ reason: string; suggestedTipPercentage: number } | null>(null);
   const { toast } = useToast();
 
@@ -65,10 +87,12 @@ export default function TipCalculator() {
       numberOfPeople: "1",
       tipPercentage: "18",
       serviceQuality: "",
+      currency: "USD",
+      targetCurrency: "EUR",
     },
   });
 
-  const { billAmount, numberOfPeople, tipPercentage } = form.watch();
+  const { billAmount, numberOfPeople, tipPercentage, currency, targetCurrency } = form.watch();
 
   const { totalPerPerson, tipPerPerson, totalTip, totalWithTip } = useMemo(() => {
     const bill = parseFloat(billAmount);
@@ -133,12 +157,61 @@ export default function TipCalculator() {
       }
     });
   };
+
+  const handleCurrencyConversion = async () => {
+    const { billAmount, currency, targetCurrency } = form.getValues();
+    const amount = parseFloat(billAmount);
+
+    if (isNaN(amount) || amount <= 0) {
+      form.setError("billAmount", { message: "Please enter a valid bill amount to convert." });
+      return;
+    }
+
+    if(currency === targetCurrency) {
+        toast({
+            variant: "destructive",
+            title: "Conversion Error",
+            description: "Source and target currencies cannot be the same.",
+        });
+        return;
+    }
+
+    startConversionTransition(async () => {
+      try {
+        const result = await getCurrencyConversion({
+          amount: amount,
+          fromCurrency: currency,
+          toCurrency: targetCurrency,
+        });
+        form.setValue("billAmount", result.convertedAmount.toFixed(2));
+        form.setValue("currency", targetCurrency);
+        toast({
+          title: "Currency Converted!",
+          description: `${amount} ${currency} is now ${result.convertedAmount.toFixed(2)} ${targetCurrency}.`,
+        });
+      } catch (error) {
+        toast({
+          variant: "destructive",
+          title: "Conversion Error",
+          description: (error as Error).message,
+        });
+      }
+    });
+  };
   
   const formatCurrency = (value: number) => {
     return new Intl.NumberFormat("en-US", {
       style: "currency",
-      currency: "USD",
+      currency: currency,
     }).format(value);
+  }
+
+  const CurrencyIcon = () => {
+    const icon = currencySymbols[currency];
+    if(typeof icon === 'string') {
+      return <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">{icon}</span>
+    }
+    return icon || <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />;
   }
 
   return (
@@ -158,9 +231,9 @@ export default function TipCalculator() {
                 name="billAmount"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Bill Amount</FormLabel>
+                    <FormLabel>Bill Amount ({currency})</FormLabel>
                     <div className="relative">
-                      <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                      <CurrencyIcon />
                       <FormControl>
                         <Input type="number" placeholder="0.00" className="pl-8" {...field} />
                       </FormControl>
@@ -216,7 +289,62 @@ export default function TipCalculator() {
               </div>
             </FormItem>
             
-            <Accordion type="single" collapsible>
+            <Accordion type="single" collapsible className="w-full">
+               <AccordionItem value="currency-conversion">
+                <AccordionTrigger className="text-sm font-semibold text-primary hover:no-underline">
+                  <div className="flex items-center gap-2">
+                    <Landmark className="h-4 w-4 text-accent" />
+                    <span>Convert Currency</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="pt-4 space-y-4">
+                  <div className="flex items-end gap-4">
+                    <FormField
+                      control={form.control}
+                      name="currency"
+                      render={({ field }) => (
+                        <FormItem className="flex-1">
+                          <FormLabel>From</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue placeholder="Select currency" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {currencies.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+                            </SelectContent>
+                          </Select>
+                        </FormItem>
+                      )}
+                    />
+                    <Repeat className="h-5 w-5 text-muted-foreground mb-2" />
+                    <FormField
+                      control={form.control}
+                      name="targetCurrency"
+                      render={({ field }) => (
+                        <FormItem className="flex-1">
+                          <FormLabel>To</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue placeholder="Select currency" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {currencies.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+                            </SelectContent>
+                          </Select>
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                  <Button type="button" onClick={handleCurrencyConversion} disabled={isConverting} className="w-full">
+                    {isConverting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Landmark className="mr-2 h-4 w-4" />}
+                    Convert with AI
+                  </Button>
+                </AccordionContent>
+              </AccordionItem>
               <AccordionItem value="ai-suggestion">
                 <AccordionTrigger className="text-sm font-semibold text-primary hover:no-underline">
                   <div className="flex items-center gap-2">
