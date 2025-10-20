@@ -301,7 +301,7 @@ export default function TipCalculator() {
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pt-4 space-y-4">
-                  <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
+                  <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
                     <FormField
                       control={form.control}
                       name="currency"
@@ -319,7 +319,9 @@ export default function TipCalculator() {
                         </FormItem>
                       )}
                     />
-                    <Repeat className="h-5 w-5 text-muted-foreground mb-2" />
+                    <div className="flex items-center h-full pt-6">
+                      <Repeat className="h-5 w-5 text-muted-foreground" />
+                    </div>
                     <FormField
                       control={form.control}
                       name="targetCurrency"
