@@ -1,9 +1,13 @@
 import AdSense from '@/components/adsense';
 import TipCalculator from '@/components/tip-calculator';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4 antialiased">
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
       <header className="py-6 text-center">
         <h1 className="text-4xl md:text-5xl font-bold text-foreground">
           SplitTip
