@@ -3,9 +3,9 @@ import TipCalculator from '@/components/tip-calculator';
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background font-body p-4">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4 antialiased">
       <header className="py-6 text-center">
-        <h1 className="text-4xl md:text-5xl font-bold text-foreground font-headline">
+        <h1 className="text-4xl md:text-5xl font-bold text-foreground">
           SplitTip
         </h1>
         <p className="text-muted-foreground mt-2">
