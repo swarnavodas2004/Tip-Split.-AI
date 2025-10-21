@@ -218,7 +218,7 @@ export default function TipCalculator() {
   }, []);
 
   return (
-    <Card className="w-full bg-card/80 backdrop-blur-lg">
+    <Card className="w-full bg-card/60 backdrop-blur-xl border-border/20">
       <CardHeader>
         <CardTitle>Calculate Your Tip</CardTitle>
         <CardDescription>
