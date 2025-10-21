@@ -11,7 +11,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['Bungee', 'sans-serif'],
-        headline: ['Bungee', 'sans-serif'],
+        headline: ['Bungee'],
         code: ['monospace'],
       },
       colors: {
