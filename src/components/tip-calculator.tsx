@@ -57,16 +57,28 @@ type FormValues = z.infer<typeof formSchema>;
 
 const tipPresets = [15, 18, 20, 25];
 
-const currencySymbols: { [key: string]: React.ReactNode } = {
-  USD: <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />,
+const currencySymbols: { [key: string]: string } = {
+  USD: "$",
   EUR: "€",
-  GBP: "£",
   JPY: "¥",
-  CAD: <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />,
-  AUD: <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />,
+  GBP: "£",
+  AUD: "$",
+  CAD: "$",
+  CHF: "Fr",
+  CNY: "¥",
+  SEK: "kr",
+  NZD: "$",
+  MXN: "$",
+  SGD: "$",
+  HKD: "$",
+  NOK: "kr",
+  KRW: "₩",
+  TRY: "₺",
+  RUB: "₽",
   INR: "₹",
+  BRL: "R$",
+  ZAR: "R",
 };
-
 
 export default function TipCalculator() {
   const [isPending, startTransition] = useTransition();
@@ -203,12 +215,16 @@ export default function TipCalculator() {
   }
 
   const CurrencyIcon = () => {
-    const icon = currencySymbols[currency.toUpperCase()];
-    if(typeof icon === 'string') {
-      return <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xl text-muted-foreground">{icon}</span>
+    const symbol = currencySymbols[currency.toUpperCase()];
+    if (symbol) {
+      return (
+        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xl text-muted-foreground">
+          {symbol}
+        </span>
+      );
     }
-    return icon || <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />;
-  }
+    return <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />;
+  };
   
   const currencyOptions = useMemo(() => {
     return Object.entries(currencies).map(([code, name]) => ({
