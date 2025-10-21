@@ -10,7 +10,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
+        sans: ['Lexend', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
