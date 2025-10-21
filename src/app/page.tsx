@@ -13,8 +13,8 @@ export default function Home() {
         <ThemeToggle />
       </div>
       <header className="py-6 text-center">
-        <h1 className="text-4xl md:text-5xl font-bold text-foreground">
-          SplitTip
+        <h1 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-chart-2">
+          Tip Split. AI
         </h1>
         <p className="text-muted-foreground mt-2">
           The smart way to calculate and split the bill.
@@ -27,7 +27,7 @@ export default function Home() {
         </div>
       </main>
       <footer className="w-full text-center py-6 text-sm text-muted-foreground">
-        <p>&copy; {new Date().getFullYear()} SplitTip. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} Tip Split. AI. All rights reserved.</p>
       </footer>
     </div>
   );

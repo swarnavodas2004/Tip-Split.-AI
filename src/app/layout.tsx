@@ -4,9 +4,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
-  title: 'SplitTip - AI Powered Tipping Calculator',
+  title: 'Tip Split. AI - AI Powered Tipping Calculator',
   description: 'Easily calculate and split tips with friends. Use our AI-powered tip suggestion for the perfect amount every time. Fast, free, and user-friendly.',
-  keywords: ['tip calculator', 'split bill', 'restaurant tip', 'tipping', 'AI tip suggestion', 'SplitTip'],
+  keywords: ['tip calculator', 'split bill', 'restaurant tip', 'tipping', 'AI tip suggestion', 'Tip Split. AI'],
 };
 
 export default function RootLayout({
@@ -17,7 +17,7 @@ export default function RootLayout({
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "SplitTip",
+    "name": "Tip Split. AI",
     "operatingSystem": "Web",
     "applicationCategory": "FinanceApplication",
     "offers": {
@@ -27,7 +27,7 @@ export default function RootLayout({
     "description": "An intelligent tipping calculator to help you calculate and split the bill among friends. Get AI-powered tip suggestions based on service quality.",
     "creator": {
       "@type": "Organization",
-      "name": "SplitTip"
+      "name": "Tip Split. AI"
     }
   };
 
