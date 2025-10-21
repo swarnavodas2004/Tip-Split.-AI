@@ -3,17 +3,13 @@
 import AdSense from '@/components/adsense';
 import TipCalculator from '@/components/tip-calculator';
 import { ThemeToggle } from '@/components/theme-toggle';
-import { BackgroundCustomizer } from '@/components/background-customizer';
-import { useBackground } from '@/context/background-provider';
 import { cn } from '@/lib/utils';
 
 export default function Home() {
-  const { background } = useBackground();
 
   return (
-    <div className={cn("flex min-h-screen flex-col items-center justify-center p-4 antialiased transition-colors duration-300", background)}>
+    <div className={cn("flex min-h-screen flex-col items-center justify-center p-4 antialiased transition-colors duration-300 bg-background")}>
       <div className="absolute top-4 right-4 flex items-center gap-2">
-        <BackgroundCustomizer />
         <ThemeToggle />
       </div>
       <header className="py-6 text-center">

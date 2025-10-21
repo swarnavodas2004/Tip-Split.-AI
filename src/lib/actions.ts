@@ -10,11 +10,6 @@ import {
   type ConvertCurrencyInput,
   type ConvertCurrencyOutput,
 } from "@/ai/flows/convert-currency";
-import {
-  suggestBackground,
-  type SuggestBackgroundInput,
-  type SuggestBackgroundOutput,
-} from "@/ai/flows/suggest-background";
 
 
 export async function getAISuggestion(
@@ -40,17 +35,5 @@ export async function getCurrencyConversion(
   } catch (error) {
     console.error("Error converting currency:", error);
     throw new Error("Failed to convert currency. The model may be unavailable. Please try again later.");
-  }
-}
-
-export async function getAIBgSuggestion(
-  input: SuggestBackgroundInput
-): Promise<SuggestBackgroundOutput> {
-  try {
-    const result = await suggestBackground(input);
-    return result;
-  } catch (error) {
-    console.error("Error getting AI background suggestion:", error);
-    throw new Error("Failed to get an AI background suggestion. Please try again later.");
   }
 }
