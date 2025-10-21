@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Lexend', 'sans-serif'],
-        headline: ['Lexend', 'sans-serif'],
+        body: ['Bungee', 'sans-serif'],
+        headline: ['Bungee', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
