@@ -58,12 +58,12 @@ type FormValues = z.infer<typeof formSchema>;
 const tipPresets = [15, 18, 20, 25];
 
 const currencySymbols: { [key: string]: React.ReactNode } = {
-  USD: <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />,
+  USD: <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />,
   EUR: "€",
   GBP: "£",
   JPY: "¥",
-  CAD: <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />,
-  AUD: <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />,
+  CAD: <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />,
+  AUD: <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />,
   INR: "₹",
 };
 
@@ -205,9 +205,9 @@ export default function TipCalculator() {
   const CurrencyIcon = () => {
     const icon = currencySymbols[currency.toUpperCase()];
     if(typeof icon === 'string') {
-      return <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">{icon}</span>
+      return <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xl text-muted-foreground">{icon}</span>
     }
-    return icon || <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />;
+    return icon || <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />;
   }
   
   const currencyOptions = useMemo(() => {
@@ -238,7 +238,7 @@ export default function TipCalculator() {
                     <div className="relative">
                       <CurrencyIcon />
                       <FormControl>
-                        <Input type="number" placeholder="0.00" className="pl-8" {...field} />
+                        <Input type="number" placeholder="0.00" className="pl-10" {...field} />
                       </FormControl>
                     </div>
                     <FormMessage />
@@ -252,9 +252,9 @@ export default function TipCalculator() {
                   <FormItem>
                     <FormLabel>Split By</FormLabel>
                      <div className="relative">
-                      <Users className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                      <Users className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                       <FormControl>
-                        <Input type="number" placeholder="1" className="pl-8" {...field} />
+                        <Input type="number" placeholder="1" className="pl-10" {...field} />
                       </FormControl>
                     </div>
                     <FormMessage />
@@ -270,9 +270,10 @@ export default function TipCalculator() {
                   <Button
                     key={preset}
                     type="button"
+                    size="lg"
                     variant={parseFloat(tipPercentage) === preset ? "default" : "secondary"}
                     onClick={() => form.setValue("tipPercentage", preset.toString())}
-                    className="font-semibold"
+                    className="font-semibold rounded-lg"
                   >
                     {preset}%
                   </Button>
@@ -282,9 +283,9 @@ export default function TipCalculator() {
                   name="tipPercentage"
                   render={({ field }) => (
                     <FormItem className="relative">
-                       <Percent className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                       <Percent className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                         <FormControl>
-                            <Input type="number" placeholder="Custom" className="pl-8 text-center" {...field} />
+                            <Input type="number" placeholder="Custom" className="pl-10 text-center rounded-lg" {...field} />
                         </FormControl>
                     </FormItem>
                   )}
